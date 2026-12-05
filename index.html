@@ -739,7 +739,7 @@ function dayHTML(k,today,L){
   h+='<div class="dtitle train">Workout</div>';
   acts.forEach(function(a){var hr=a.avg_hr?' &middot; HR avg '+e(a.avg_hr)+', max '+e(a.max_hr):'';
     var ad=a.ts?dk(new Date(a.ts*1000)):k;   // the session's own start date: a 00:30 workout belongs to that morning on the other board
-    h+='<div class="dact"><button data-health="'+e(ad)+'">'+(a.run?'Run':'Cardio')+' '+e(a.min)+' min &rsaquo;</button> &middot; '+e(a.start||"")+hr+'</div>'});
+    h+='<div class="dact"><button data-health="'+e(ad)+'">'+(a.run?'Run':a.strength?'Strength':'Cardio')+' '+e(a.min)+' min &rsaquo;</button> &middot; '+e(a.start||"")+hr+'</div>'});
   rows.forEach(function(r){
     h+='<div class="dent"><div class="itext">'+e(r.e.text||"")+(r.e.minutes?' <em>('+e(r.e.minutes)+' min)</em>':'')+'</div>'
      +'<div class="iact"><button class="ib" data-le="'+e(r.id)+'">Edit</button>'+'<button class="ib" data-ld="'+e(r.id)+'">'+(DELASK===r.id?'Tap again to delete':'Delete')+'</button></div></div>'});
@@ -1447,7 +1447,7 @@ function unlogged(){      // watch sessions with nothing written. Stays until he
 function reminderHTML(){
   var u=unlogged();if(!u.length)return '';
   var r=u[0],d=parseDay(r.k),when=r.k===dk(eveDate())?'Today':DAYS[d.getDay()]+' '+MON[d.getMonth()]+' '+d.getDate();
-  var what=r.acts.map(function(a){return (a.run?'Run':'Cardio')+' '+a.min+' min at '+(a.start||'')}).join(', ');
+  var what=r.acts.map(function(a){return (a.run?'Run':a.strength?'Strength':'Cardio')+' '+a.min+' min at '+(a.start||'')}).join(', ');
   return '<section class="sect s-remind"><h2 class="ttl">Log your workout'+(u.length>1?' <em>'+u.length+' to go</em>':'')+'</h2><div class="rwhat"><b>'+e(when)+'</b> '+e(what)+'</div>'
    +'<textarea id="rlog" class="inew dlog" placeholder="What did you do?"></textarea><div class="iact"><button class="ib go" id="rsave">Log it</button><button class="ib" id="rskip">Nothing to add</button></div></section>'}
 function logReminder(skip){
